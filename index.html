@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AniVerse — Anime Themed Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Tilt+Neon&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0b14; --bg2:#0e1225; --card:#12152b; --muted:#a8b3cf; --text:#e6e9f5; --acc:#ff6bd6; --acc2:#6be7ff; --ring:#ffffff22;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); background: radial-gradient(1200px 800px at 20% -10%, #2a1b66 0%, transparent 60%),
+                                  radial-gradient(900px 600px at 120% 20%, #103c5a 0%, transparent 60%),
+                                  linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+      line-height:1.55;
+    }
+    /* Tiny starfield */
+    .stars:before,.stars:after{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background:
+        radial-gradient(1px 1px at 20% 30%, #ffffffaa 98%, transparent) repeat,
+        radial-gradient(1px 1px at 80% 60%, #ffffffaa 98%, transparent) repeat,
+        radial-gradient(1px 1px at 40% 80%, #ffffffaa 98%, transparent) repeat;
+      background-size: 300px 300px, 500px 400px, 700px 600px;
+      animation: twinkle 12s linear infinite;
+      opacity:.55;
+    }
+    .stars:after{ animation-duration:18s; opacity:.35; filter:blur(.3px); }
+    @keyframes twinkle{ from{transform:translateY(0)} to{transform:translateY(-40px)} }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter:saturate(120%) blur(10px);
+      background: #0b0f2080; border-bottom:1px solid var(--ring);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:0 16px}
+    .bar{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: conic-gradient(from 210deg, var(--acc), var(--acc2), var(--acc));
+      box-shadow: 0 0 24px #ff6bd633, inset 0 0 12px #0006;
+    }
+    .title{font-family:"Tilt Neon", system-ui; font-size:22px; letter-spacing:.6px}
+    .nav a{
+      text-decoration:none; color:var(--muted); margin:0 10px; font-weight:500;
+      padding:8px 12px; border-radius:14px; transition:all .2s ease;
+    }
+    .nav a:hover{ color:#fff; background:#ffffff0f; }
+    .theme-btn{ border:1px solid var(--ring); background:#ffffff07; color:#fff; padding:8px 12px; border-radius:14px; cursor:pointer }
+    .theme-btn:active{ transform:translateY(1px) }
+
+    /* Hero */
+    .hero{padding:60px 0 28px}
+    .hero h1{font-size: clamp(32px, 5vw, 60px); line-height:1.05; margin:0}
+    .grad{
+      background: linear-gradient(90deg, var(--acc), #ffa3ff, var(--acc2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 10px 40px #0006;
+    }
+    .hero p{color:var(--muted); max-width:680px; margin:14px 0 0}
+    .cta{margin-top:20px; display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      background: linear-gradient(90deg, var(--acc), var(--acc2));
+      border:none; color:#0a0b14; font-weight:800; padding:12px 16px; border-radius:16px; cursor:pointer;
+      box-shadow: 0 10px 30px #6be7ff2a, 0 6px 16px #ff6bd61f;
+    }
+    .btn-outline{
+      background:#ffffff08; color:#fff; border:1px solid var(--ring);
+      font-weight:700; padding:12px 16px; border-radius:16px; cursor:pointer;
+    }
+
+    /* Toolbar */
+    .toolbar{
+      margin-top:26px; display:grid; grid-template-columns:1fr; gap:10px;
+    }
+    @media (min-width: 760px){ .toolbar{ grid-template-columns: 1fr auto } }
+    .search{
+      display:flex; align-items:center; gap:10px; background:#0f1430; border:1px solid var(--ring);
+      padding:10px 12px; border-radius:16px;
+    }
+    .search input{
+      background:transparent; border:none; outline:none; color:#fff; width:100%;
+      font-size:15px;
+    }
+    .chipbar{display:flex; gap:8px; flex-wrap:wrap}
+    .chip{
+      padding:8px 14px; border:1px solid var(--ring); border-radius:999px; color:#d6dbf5; cursor:pointer;
+      background:#ffffff05; font-weight:600; font-size:13px;
+    }
+    .chip.active{ background: linear-gradient(90deg, #4c3cff, #ff6bd6); color:#0a0b14; border-color:transparent }
+
+    /* Grid */
+    .section{padding:30px 0 70px}
+    .grid{
+      margin-top:16px; display:grid; gap:16px;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+    @media (min-width: 560px){ .grid{ grid-template-columns: repeat(2, 1fr) } }
+    @media (min-width: 900px){ .grid{ grid-template-columns: repeat(3, 1fr) } }
+
+    .card{
+      background: linear-gradient(180deg, #11152e, #0e1128);
+      border:1px solid var(--ring); border-radius:18px; overflow:hidden;
+      box-shadow: 0 10px 30px #0007;
+      display:flex; flex-direction:column; min-height:100%;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{ transform: translateY(-4px); box-shadow: 0 18px 40px #0008 }
+    .poster{aspect-ratio: 16/9; width:100%; object-fit:cover}
+    .cnt{padding:14px 14px 16px}
+    .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .tag{
+      background:#ffffff0e; border:1px solid var(--ring); color:#cfe7ff;
+      padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700
+    }
+    .meta{display:flex; align-items:center; justify-content:space-between; margin-top:10px; color:#b7c1df; font-size:13px}
+    .play{
+      margin-top:12px; display:inline-block; text-decoration:none; font-weight:800; font-size:14px;
+      color:#0a0b14; background: linear-gradient(90deg, var(--acc), var(--acc2));
+      padding:10px 12px; border-radius:12px;
+    }
+
+    .subtle{color:#b7c1df}
+    footer{border-top:1px solid var(--ring); background:#0b0f20; color:#9fb0d9}
+    footer .inner{padding:26px 0; display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+    .pill{padding:6px 10px; border:1px solid var(--ring); border-radius:12px; background:#ffffff08}
+    .hide{display:none}
+
+    /* Light mode (optional) */
+    .light body, body.light{
+      color:#0b0f20; background:#f6f7ff;
+    }
+    body.light .stars:before, body.light .stars:after{opacity:.2}
+    body.light header{background:#ffffffd6; border-color:#00000014}
+    body.light .nav a{color:#3a4261}
+    body.light .btn-outline{color:#111; border-color:#0000001a; background:#ffffff}
+    body.light .card{background:#ffffff; border-color:#00000014}
+    body.light .search{background:#ffffff; border-color:#00000014}
+    body.light .chip{color:#1f2747; border-color:#00000014; background:#fafbff}
+    body.light .tag{color:#334; border-color:#00000014; background:#f4f6ff}
+    body.light footer{background:#fff; border-color:#00000014; color:#334}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="title">AniVerse</div>
+        <span class="pill subtle">New Season</span>
+      </div>
+      <nav class="nav">
+        <a href="#discover">Discover</a>
+        <a href="#trending">Trending</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#news">News</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" title="Toggle theme">Toggle</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Welcome to <span class="grad">AniVerse</span></h1>
+      <p>Discover new anime, track what to watch next, and vibe in a neon-dream interface. Search, filter, and play trailers — all in one place.</p>
+      <div class="cta">
+        <button class="btn" onclick="scrollToEl('#discover')">Start Watching</button>
+        <button class="btn-outline" onclick="scrollToEl('#news')">Explore Trailers</button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="searchInput" placeholder="Search anime by title, tag, or vibe…" />
+        </div>
+        <div id="chipbar" class="chipbar">
+          <!-- chips injected -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVER GRID -->
+    <section id="discover" class="section">
+      <h2>Discover</h2>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="subtle hide" style="margin-top:12px">No results. Try clearing filters or searching something else.</div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule" class="section">
+      <h2>Weekly Schedule</h2>
+      <p class="subtle">Never miss an episode — these are the next air times.</p>
+      <div id="scheduleList" class="grid"></div>
+    </section>
+
+    <!-- NEWS (static mock) -->
+    <section id="news" class="section">
+      <h2>News & Trailers</h2>
+      <div class="grid">
+        <article class="card">
+          <img class="poster" src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1600&auto=format&fit=crop" alt="Starblade trailer" />
+          <div class="cnt">
+            <h3>Starblade Chronicles — Official Trailer</h3>
+            <p class="subtle">Neon dogfights, found family, and a mysterious Sky Archipelago. Watch the new season trailer.</p>
+            <a class="play" href="https://www.youtube.com/results?search_query=anime+trailer" target="_blank" rel="noopener">Watch Trailer</a>
+          </div>
+        </article>
+        <article class="card">
+          <img class="poster" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop" alt="Moon Petals" />
+          <div class="cnt">
+            <h3>Moon Petals — Key Visual</h3>
+            <p class="subtle">A spirit-speaking florist solves cozy mysteries. Check out the new key art and cast.</p>
+            <a class="play" href="https://www.youtube.com/results?search_query=anime+key+visual" target="_blank" rel="noopener">See More</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap inner">
+      <div class="brand"><div class="logo"></div><strong>AniVerse</strong></div>
+      <div class="subtle">© <span id="year"></span> AniVerse • Built with ❤️ for anime fans</div>
+    </div>
+  </footer>
+
+  <script>
+    // -------- Data --------
+    const TAGS = ["Action","Sci-Fi","Fantasy","Slice of Life","Mecha","Romance","Shounen","Comedy","Adventure","Drama"];
+    const SHOWS = [
+      { id:1, title:"Starblade Chronicles", synopsis:"A rookie pilot joins an elite unit to defend the Sky Archipelago.", cover:"https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1600&auto=format&fit=crop", rating:4.8, tags:["Action","Sci-Fi"], nextEp:"Wed 8:30 PM" },
+      { id:2, title:"Moon Petals", synopsis:"A florist who can speak to spirits solves mysteries in her town.", cover:"https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop", rating:4.6, tags:["Fantasy","Slice of Life"], nextEp:"Fri 6:00 PM" },
+      { id:3, title:"Kinetic Hearts", synopsis:"Mecha duels meet high school drama in a city of neon.", cover:"https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?q=80&w=1600&auto=format&fit=crop", rating:4.7, tags:["Mecha","Romance"], nextEp:"Sat 9:15 PM" },
+      { id:4, title:"Crimson Chef", synopsis:"Blade-wielding cooks battle in alchemical kitchens for glory.", cover:"https://images.unsplash.com/photo-1514790193030-c89d266d5a9d?q=80&w=1600&auto=format&fit=crop", rating:4.5, tags:["Shounen","Comedy"], nextEp:"Sun 5:00 PM" },
+      { id:5, title:"Echoes of Aether", synopsis:"Two siblings unlock time-bending powers tied to an ancient song.", cover:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1600&auto=format&fit=crop", rating:4.9, tags:["Adventure","Drama"], nextEp:"Thu 7:45 PM" },
+      { id:6, title:"Neon Umbra", synopsis:"A courier and a cursed sword share a heartbeat in the city underglow.", cover:"https://images.unsplash.com/photo-1511192336575-5a79af67a629?q=80&w=1600&auto=format&fit=crop", rating:4.4, tags:["Action","Drama"], nextEp:"Mon 9:00 PM" },
+    ];
+
+    // -------- State --------
+    const state = {
+      q: "",
+      activeTags: new Set(),
+      theme: localStorage.getItem("aniverse-theme") || "dark"
+    };
+
+    // -------- Elements --------
+    const grid = document.getElementById("grid");
+    const empty = document.getElementById("empty");
+    const chipbar = document.getElementById("chipbar");
+    const searchInput = document.getElementById("searchInput");
+    const scheduleList = document.getElementById("scheduleList");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // -------- Init --------
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyTheme(state.theme);
+    renderChips();
+    renderGrid();
+    renderSchedule();
+
+    // -------- Handlers --------
+    searchInput.addEventListener("input", (e) => {
+      state.q = e.target.value.toLowerCase().trim();
+      renderGrid();
+    });
+    themeToggle.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("aniverse-theme", state.theme);
+      applyTheme(state.theme);
+    });
+
+    function applyTheme(mode){
+      document.body.classList.toggle("light", mode === "light");
+    }
+
+    function renderChips(){
+      chipbar.innerHTML = "";
+      TAGS.forEach(tag => {
+        const el = document.createElement("button");
+        el.className = "chip";
+        el.textContent = tag;
+        el.onclick = () => {
+          if(state.activeTags.has(tag)) state.activeTags.delete(tag);
+          else state.activeTags.add(tag);
+          el.classList.toggle("active");
+          renderGrid();
+        };
+        chipbar.appendChild(el);
+      });
+      // Add a clear button
+      const clear = document.createElement("button");
+      clear.className = "chip";
+      clear.textContent = "Clear Filters";
+      clear.onclick = () => {
+        state.activeTags.clear();
+        [...chipbar.querySelectorAll(".chip")].forEach(c => c.classList.remove("active"));
+        renderGrid();
+      };
+      chipbar.appendChild(clear);
+    }
+
+    function filterShows(){
+      return SHOWS.filter(s => {
+        const q = !state.q || s.title.toLowerCase().includes(state.q) ||
+                  s.synopsis.toLowerCase().includes(state.q) ||
+                  s.tags.some(t => t.toLowerCase().includes(state.q));
+        const t = state.activeTags.size === 0 || [...state.activeTags].every(t => s.tags.includes(t));
+        return q && t;
+      });
+    }
+
+    function renderGrid(){
+      const list = filterShows();
+      grid.innerHTML = "";
+      empty.classList.toggle("hide", list.length !== 0);
+
+      list.forEach(s => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="poster" src="${s.cover}" alt="${s.title}">
+          <div class="cnt">
+            <h3 style="margin:0">${s.title}</h3>
+            <div class="tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+            <p class="subtle" style="margin-top:8px">${s.synopsis}</p>
+            <div class="meta">
+              <span>⭐ ${s.rating.toFixed(1)}</span>
+              <span>Next: ${s.nextEp}</span>
+            </div>
+            <a class="play" href="#trailer-${s.id}" onclick="alert('Imagine an embedded trailer for: ${s.title} 😄')">Play Trailer</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSchedule(){
+      scheduleList.innerHTML = "";
+      // Sort by a rough weekday order map
+      const order = {Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7};
+      const items = [...SHOWS].sort((a,b) => (order[a.nextEp.slice(0,3)] ?? 99) - (order[b.nextEp.slice(0,3)] ?? 99));
+
+      items.forEach(s => {
+        const box = document.createElement("div");
+        box.className = "card";
+        box.innerHTML = `
+          <div class="cnt">
+            <h3 style="margin:0">${s.title}</h3>
+            <p class="subtle">Airs: ${s.nextEp}</p>
+            <div class="tags" style="margin-top:10px">${s.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+          </div>
+        `;
+        scheduleList.appendChild(box);
+      });
+    }
+
+    function scrollToEl(sel){
+      const el = document.querySelector(sel);
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    window.scrollToEl = scrollToEl; // for inline onclick
+  </script>
+</body>
+</html>
